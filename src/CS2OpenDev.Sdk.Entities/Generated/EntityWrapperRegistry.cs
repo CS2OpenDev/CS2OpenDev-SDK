@@ -43,7 +43,7 @@ namespace CS2OpenDev.Sdk.Entities;
 public static class EntityWrapperRegistry
 {
     /// <summary>Curation hash of the Schema Lens state these wrappers were emitted from.</summary>
-    public const string LensHash = "sha256:f6b2ee495c5cb0e55cb240a294df3b2a69fced41f4cd3c2caed6413a75fb57bc";
+    public const string LensHash = "sha256:26e0889464a9f58ef0cf4cdb79ed2f9d53475b37fe0e0cbe5c38ddd126d20615";
 
     /// <summary>The CS2 build the emitting schema described.</summary>
     public const string SchemaBuild = "26879581";
@@ -158,7 +158,6 @@ public static class EntityWrapperRegistry
                 "m_bBombDropped",
                 "m_bBombPlanted",
                 "m_bFreezePeriod",
-                "m_bQueuedMatchmakingReportedRoundStatsPendingSend",
                 "m_bWarmupPeriod",
                 "m_eRoundWinReason",
                 "m_fRoundStartTime",

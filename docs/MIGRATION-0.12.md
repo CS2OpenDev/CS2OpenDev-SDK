@@ -21,12 +21,15 @@ Build 26598758 removed the field with no successor. Its old offset, `0x1360`, no
 `m_blinkTimer`, which moved down by eight bytes along with every field after it. The server-side
 `CHostage` never declared the field, so nothing changes there.
 
-There is no replacement to switch to. If you need when a hostage was rescued, `m_isRescued` and
-`m_flRescueStartTime` are still on `C_Hostage`, and the `hostage_rescued` game event carries the
-moment directly.
+There is no replacement to switch to. The field covered two moments, and each has its own source:
+
+- Death: the `hostage_killed` game event fires when it happens.
+- Rescue: the `hostage_rescued` game event fires when it completes. On `C_Hostage`,
+  `m_isRescued` says whether it has happened, and `m_flRescueStartTime` is when the rescue
+  started, not when it finished.
 
 ## Additions
 
-The same span adds one type and 15 members, none of which needs action. The one most consumers
-will see is `CCSGameRules.QueuedMatchmakingReportedRoundStatsPendingSend` (`bool`), which
-`CS2OpenDev.Sdk.Entities` 1.4 also tracks.
+The same span adds one type and 15 members, none of which needs action. That includes
+`CCSGameRules.QueuedMatchmakingReportedRoundStatsPendingSend` (`bool`), a server-only field that
+no demo carries, so `CS2OpenDev.Sdk.Entities` acknowledges it without tracking it.

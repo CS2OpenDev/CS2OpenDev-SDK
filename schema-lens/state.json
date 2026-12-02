@@ -1,5 +1,5 @@
 {
-  "lensHash": "sha256:f6b2ee495c5cb0e55cb240a294df3b2a69fced41f4cd3c2caed6413a75fb57bc",
+  "lensHash": "sha256:26e0889464a9f58ef0cf4cdb79ed2f9d53475b37fe0e0cbe5c38ddd126d20615",
   "schemaBuild": "26879581",
   "classes": {
     "CAK47": {
@@ -295,12 +295,6 @@
           "widthBytes": 1,
           "firstSeenBuild": "genesis"
         },
-        "m_bQueuedMatchmakingReportedRoundStatsPendingSend": {
-          "targetProperty": "QueuedMatchmakingReportedRoundStatsPendingSend",
-          "schemaType": "bool",
-          "widthBytes": 1,
-          "firstSeenBuild": "26879581"
-        },
         "m_bWarmupPeriod": {
           "targetProperty": "WarmupPeriod",
           "schemaType": "bool",
@@ -351,7 +345,9 @@
         }
       },
       "aliases": {},
-      "ignored": [],
+      "ignored": [
+        "m_bQueuedMatchmakingReportedRoundStatsPendingSend"
+      ],
       "observedFields": [
         "mTeamDMLastThinkTime",
         "mTeamDMLastWinningTeamNumber",
