@@ -1,7 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/dotnet/Nerdbank.GitVersioning/main/src/NerdBank.GitVersioning/version.schema.json",
-  "version": "1.3",
+  "version": "1.4",
   "// version": [
+    "1.4. m_pGameRules.m_nActiveMutators on CCSGameRulesProxy (migration 0006). 1.3",
+    "tracked the field on CCSGameRules only, and demos carry game rules as the proxy,",
+    "so CSGameRules.ActiveMutators could not be read from a demo. The proxy path was",
+    "checked on a 2026-11-01 demo before it was tracked. One addField, no addClass, the",
+    "binding count stays at 61. Additive by construction: no property removed, none",
+    "retyped. Takes the 0 default like the CCSGameRules copy.",
+    "",
     "1.3. The drift from builds 25966348 and 26334290 (CS2_GEN_012), five fields, all",
     "addField, no addClass. m_sSanitizedClanTag and m_unClanId32bit land on",
     "CCSPlayerController, m_flBigHeadScale on CCSPlayerPawn, m_nActiveMutators on",

@@ -43,10 +43,10 @@ namespace CS2OpenDev.Sdk.Entities;
 public static class EntityWrapperRegistry
 {
     /// <summary>Curation hash of the Schema Lens state these wrappers were emitted from.</summary>
-    public const string LensHash = "sha256:26e0889464a9f58ef0cf4cdb79ed2f9d53475b37fe0e0cbe5c38ddd126d20615";
+    public const string LensHash = "sha256:1170d606799d34b80e72adc1e1ed923d24ac9de450542223678592a0508bae93";
 
     /// <summary>The CS2 build the emitting schema described.</summary>
-    public const string SchemaBuild = "26879581";
+    public const string SchemaBuild = "27045800";
 
     /// <summary>Every class this assembly wraps, with the data a runtime needs to bind it.</summary>
     public static IReadOnlyList<EntityClassBinding> Bindings { get; } =
@@ -190,6 +190,7 @@ public static class EntityWrapperRegistry
                 "m_pGameRules.m_iAccountTerrorist",
                 "m_pGameRules.m_iRoundTime",
                 "m_pGameRules.m_iRoundWinStatus",
+                "m_pGameRules.m_nActiveMutators",
                 "m_pGameRules.m_nCTsAliveAtFreezetimeEnd",
                 "m_pGameRules.m_nTerroristsAliveAtFreezetimeEnd",
                 "m_pGameRules.m_totalRoundsPlayed",
