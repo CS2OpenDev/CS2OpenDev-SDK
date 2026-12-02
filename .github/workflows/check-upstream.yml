@@ -206,12 +206,15 @@ jobs:
         # bump in that case, but we don't trigger a publish if there's nothing
         # downstream consumers would see.
         #
-        # All three shipped trees are checked, because each feeds a different
-        # package and any one of them changing is worth a release.
+        # All four shipped trees are checked, because each feeds a different
+        # package and any one of them changing is worth a release. Entities is
+        # here because the registry stamps SchemaBuild and LensHash, so a skipped
+        # tree leaves main failing ci.yml's regen fixed-point gate.
         if: steps.bump.outputs.submodule_changed == 'true'
         id: sdk_diff
         run: |
-          if git diff --quiet -- src/CS2OpenDev.Sdk/ src/CS2OpenDev.Sdk.GameEvents/Generated/ protos/; then
+          if git diff --quiet -- src/CS2OpenDev.Sdk/ src/CS2OpenDev.Sdk.GameEvents/Generated/ \
+               src/CS2OpenDev.Sdk.Entities/Generated/ protos/; then
             echo "sdk_changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "sdk_changed=true" >> "$GITHUB_OUTPUT"
@@ -251,7 +254,8 @@ jobs:
           # state file that never advances leaves the gate checking an ever
           # staler baseline while looking green.
           git add upstream schema-tracker src/CS2OpenDev.Sdk/ \
-                  src/CS2OpenDev.Sdk.GameEvents/Generated/ protos/ \
+                  src/CS2OpenDev.Sdk.GameEvents/Generated/ \
+                  src/CS2OpenDev.Sdk.Entities/Generated/ protos/ \
                   names.lock.json schema-lens/
 
           # Subject names whichever upstream actually moved, so the log reads as
