@@ -1,6 +1,6 @@
 {
-  "lensHash": "sha256:3f6f347d5af3144b555844c73789b03fb00870f8c7c490d714b199be51ed62d1",
-  "schemaBuild": "26334290",
+  "lensHash": "sha256:f6b2ee495c5cb0e55cb240a294df3b2a69fced41f4cd3c2caed6413a75fb57bc",
+  "schemaBuild": "26879581",
   "classes": {
     "CAK47": {
       "netName": "AK47",
@@ -295,6 +295,12 @@
           "widthBytes": 1,
           "firstSeenBuild": "genesis"
         },
+        "m_bQueuedMatchmakingReportedRoundStatsPendingSend": {
+          "targetProperty": "QueuedMatchmakingReportedRoundStatsPendingSend",
+          "schemaType": "bool",
+          "widthBytes": 1,
+          "firstSeenBuild": "26879581"
+        },
         "m_bWarmupPeriod": {
           "targetProperty": "WarmupPeriod",
           "schemaType": "bool",
@@ -400,6 +406,7 @@
         "m_bPickNewTeamsOnReset",
         "m_bPlayAllStepSoundsOnServer",
         "m_bPlayedTeamIntroVO",
+        "m_bQueuedMatchmakingReportedRoundStatsPendingSend",
         "m_bRespawningAllRespawnablePlayers",
         "m_bRoundEndNoMusic",
         "m_bRoundEndShowTimerDefend",

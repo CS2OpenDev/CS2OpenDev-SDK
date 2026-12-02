@@ -1,0 +1,14 @@
+{
+  "id": "0005-20261202T0400Z-queued-mm-round-stats",
+  "build": "26879581",
+  "appliedAt": "2026-12-02T04:00:00Z",
+  "notes": "Build 26393695 added m_bQueuedMatchmakingReportedRoundStatsPendingSend to CCSGameRules, a bool, and CS2_GEN_012 has held the regen on it since 2026-11-06. Tracked rather than ignored, following 0004: nothing downstream reads it yet, but tracking keeps it available and ignoreField would hide it. The target property is derived. Builds 26445667 through 26879581 added no other field to a covered class.",
+  "stateHash": "sha256:f6b2ee495c5cb0e55cb240a294df3b2a69fced41f4cd3c2caed6413a75fb57bc",
+  "changes": [
+    {
+      "op": "addField",
+      "class": "CCSGameRules",
+      "field": "m_bQueuedMatchmakingReportedRoundStatsPendingSend"
+    }
+  ]
+}

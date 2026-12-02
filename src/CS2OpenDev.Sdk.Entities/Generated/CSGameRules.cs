@@ -34,6 +34,10 @@ public sealed class CSGameRules(IEntityFieldReader reader, IEntityWorld world)
     [SchemaFieldVersion("genesis")]
     public bool FreezePeriod => Reader.TryReadBool(Ord.FreezePeriod, out bool v) ? v : false;
 
+    /// <summary><c>m_bQueuedMatchmakingReportedRoundStatsPendingSend</c> (bool).</summary>
+    [SchemaFieldVersion("26879581")]
+    public bool QueuedMatchmakingReportedRoundStatsPendingSend => Reader.TryReadBool(Ord.QueuedMatchmakingReportedRoundStatsPendingSend, out bool v) ? v : false;
+
     /// <summary><c>m_bWarmupPeriod</c> (bool).</summary>
     [SchemaFieldVersion("genesis")]
     public bool WarmupPeriod => Reader.TryReadBool(Ord.WarmupPeriod, out bool v) ? v : false;
@@ -75,13 +79,14 @@ public sealed class CSGameRules(IEntityFieldReader reader, IEntityWorld world)
         internal const int BombDropped = 1;
         internal const int BombPlanted = 2;
         internal const int FreezePeriod = 3;
-        internal const int WarmupPeriod = 4;
-        internal const int RoundWinReason = 5;
-        internal const int RoundStartTime = 6;
-        internal const int GamePhase = 7;
-        internal const int RoundTime = 8;
-        internal const int RoundWinStatus = 9;
-        internal const int ActiveMutators = 10;
-        internal const int TotalRoundsPlayed = 11;
+        internal const int QueuedMatchmakingReportedRoundStatsPendingSend = 4;
+        internal const int WarmupPeriod = 5;
+        internal const int RoundWinReason = 6;
+        internal const int RoundStartTime = 7;
+        internal const int GamePhase = 8;
+        internal const int RoundTime = 9;
+        internal const int RoundWinStatus = 10;
+        internal const int ActiveMutators = 11;
+        internal const int TotalRoundsPlayed = 12;
     }
 }
