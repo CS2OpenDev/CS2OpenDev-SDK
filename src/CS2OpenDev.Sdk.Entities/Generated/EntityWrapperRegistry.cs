@@ -43,10 +43,10 @@ namespace CS2OpenDev.Sdk.Entities;
 public static class EntityWrapperRegistry
 {
     /// <summary>Curation hash of the Schema Lens state these wrappers were emitted from.</summary>
-    public const string LensHash = "sha256:3f6f347d5af3144b555844c73789b03fb00870f8c7c490d714b199be51ed62d1";
+    public const string LensHash = "sha256:26e0889464a9f58ef0cf4cdb79ed2f9d53475b37fe0e0cbe5c38ddd126d20615";
 
     /// <summary>The CS2 build the emitting schema described.</summary>
-    public const string SchemaBuild = "26334290";
+    public const string SchemaBuild = "26879581";
 
     /// <summary>Every class this assembly wraps, with the data a runtime needs to bind it.</summary>
     public static IReadOnlyList<EntityClassBinding> Bindings { get; } =
