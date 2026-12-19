@@ -46,7 +46,7 @@ public static class EntityWrapperRegistry
     public const string LensHash = "sha256:1170d606799d34b80e72adc1e1ed923d24ac9de450542223678592a0508bae93";
 
     /// <summary>The CS2 build the emitting schema described.</summary>
-    public const string SchemaBuild = "27045800";
+    public const string SchemaBuild = "27459479";
 
     /// <summary>Every class this assembly wraps, with the data a runtime needs to bind it.</summary>
     public static IReadOnlyList<EntityClassBinding> Bindings { get; } =
