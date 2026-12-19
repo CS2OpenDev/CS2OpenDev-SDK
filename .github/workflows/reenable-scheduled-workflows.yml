@@ -1,0 +1,65 @@
+name: Re-enable scheduled workflows
+
+# GitHub disables a public repo's scheduled workflows after 60 days with no
+# repository activity, silently: the workflow just stops running. Several
+# CS2OpenDev repos go quiet for that long (CS2VideoGenerator, ConfigManager).
+# This job re-enables anything in the org that GitHub turned off for
+# inactivity. A workflow someone disabled by hand is left alone.
+#
+# It lives here because this repo's scheduled refresh pushes to main on every
+# CS2 build, so this schedule is never the one that goes quiet. It cannot
+# re-enable itself if this repo ever does.
+#
+# Needs ORG_WORKFLOW_TOKEN: a fine-grained token, resource owner CS2OpenDev,
+# all repositories, Actions read and write. GITHUB_TOKEN cannot reach other
+# repos.
+
+on:
+  schedule:
+    - cron: '41 6 * * 1'
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  reenable:
+    name: Re-enable workflows disabled for inactivity
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Re-enable
+        env:
+          GH_TOKEN: ${{ secrets.ORG_WORKFLOW_TOKEN }}
+          ORG: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::ORG_WORKFLOW_TOKEN is not set. See this workflow's header."
+            exit 1
+          fi
+
+          failed=0
+          reenabled=0
+          echo "## Workflows re-enabled" >> "$GITHUB_STEP_SUMMARY"
+          for repo in $(gh repo list "$ORG" --limit 500 --no-archived --json name -q '.[].name'); do
+            # One repo the token cannot read must not stop the others.
+            if ! disabled=$(gh api --paginate "repos/$ORG/$repo/actions/workflows" \
+                  -q '.workflows[] | select(.state == "disabled_inactivity") | [.id, .path] | @tsv'); then
+              echo "::error::could not list workflows in $repo"
+              failed=1
+              continue
+            fi
+            while IFS=$'\t' read -r id path; do
+              [ -n "$id" ] || continue
+              if gh api -X PUT "repos/$ORG/$repo/actions/workflows/$id/enable" >/dev/null; then
+                echo "::warning::re-enabled $repo/$path (disabled for inactivity)"
+                echo "- $repo: \`$path\`" >> "$GITHUB_STEP_SUMMARY"
+                reenabled=$((reenabled + 1))
+              else
+                echo "::error::could not re-enable $repo/$path"
+                failed=1
+              fi
+            done <<< "$disabled"
+          done
+
+          [ "$reenabled" -gt 0 ] || echo "None." >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
