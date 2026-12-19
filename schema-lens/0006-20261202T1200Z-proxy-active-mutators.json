@@ -2,9 +2,19 @@
   "id": "0006-20261202T1200Z-proxy-active-mutators",
   "build": "26281801",
   "appliedAt": "2026-12-02T12:00:00Z",
-  "notes": "0004 tracked m_nActiveMutators on CCSGameRules only. Demos carry game rules as CCSGameRulesProxy, reached through m_pGameRules, so the property was unreadable from a demo. This tracks the proxy path as well. Checked on a 2026-11-01 demo: the flattened CCSGameRulesProxy serializer carries m_pGameRules.m_nActiveMutators as int32. The build is the one that introduced the field, 26281801, not the build this migration was written against. The target property is derived and takes the 0 default, as on CCSGameRules.",
-  "stateHash": "sha256:1170d606799d34b80e72adc1e1ed923d24ac9de450542223678592a0508bae93",
+  "notes": "0004 tracked m_nActiveMutators on CCSGameRules only. Demos carry game rules as CCSGameRulesProxy, reached through m_pGameRules, so the property was unreadable from a demo. This tracks the proxy path as well. Checked on a 2026-11-01 demo: the flattened CCSGameRulesProxy serializer carries m_pGameRules.m_nActiveMutators as int32. The build is the one that introduced the field, 26281801. 0004 stamped the CCSGameRules copy with 26334290, the build it responded to, so that entry is removed and re-added here to carry the same first build. Both take the derived target property and the 0 default.",
+  "stateHash": "sha256:983a2e09d2c99956e750bdfdff9cf85eee3e3b961049be16248ebfd736909aa7",
   "changes": [
+    {
+      "op": "removeField",
+      "class": "CCSGameRules",
+      "field": "m_nActiveMutators"
+    },
+    {
+      "op": "addField",
+      "class": "CCSGameRules",
+      "field": "m_nActiveMutators"
+    },
     {
       "op": "addField",
       "class": "CCSGameRulesProxy",

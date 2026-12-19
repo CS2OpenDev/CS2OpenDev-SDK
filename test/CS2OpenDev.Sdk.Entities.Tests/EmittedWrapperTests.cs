@@ -737,7 +737,7 @@ public class EmittedWrapperTests
         await Assert.That(underhand.ThrowStrength).IsEqualTo(0f);
     }
 
-    /// <summary>The build 26334290 drift fields read through their names, with SanitizedClanTag curated rather than derived.</summary>
+    /// <summary>The 0004 drift fields read through their names, with SanitizedClanTag curated rather than derived, and ActiveMutators also reads through the proxy (0006).</summary>
     [Test]
     public async Task DriftFields_ReadThroughTheirNames()
     {

@@ -50,7 +50,9 @@ skipped on load; it is a product of the directory, not an input to it.
   the id; the filename orders the replay; the two must never diverge.
 * `build` is the CS2 build the migration responds to (`"genesis"` for the
   baseline). It stamps `firstSeenBuild` on `addField` ops and the `build` on
-  `typeShift` history entries.
+  `typeShift` history entries, so when a migration only adds fields, use the
+  build that introduced them rather than the one being regenerated. Migration
+  builds are therefore not ordered; the filename orders the replay.
 * `appliedAt` and `notes` are informational; neither is replayed nor hashed.
 * `stateHash` signs the curated state after this migration; see the canonical
   form below, and the authoring flow for how the value gets there.

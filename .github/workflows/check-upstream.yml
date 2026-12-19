@@ -198,6 +198,19 @@ jobs:
         if: steps.bump.outputs.submodule_changed == 'true'
         run: python3 scripts/check-migration-readiness.py --sdk-only
 
+      - name: Hold any Entities change beyond the build stamp
+        # The wrappers regenerate from schema-lens/state.json, which only a reviewed
+        # migration changes, so an unattended bump should move nothing but the
+        # registry's SchemaBuild. Anything more (a retyped or reparented tracked
+        # field) is a public API change no gate on this path checks: stop for review.
+        if: steps.bump.outputs.submodule_changed == 'true'
+        run: |
+          if ! git diff --quiet -I '^    public const string SchemaBuild = ' -- src/CS2OpenDev.Sdk.Entities/Generated/; then
+            git diff --stat -- src/CS2OpenDev.Sdk.Entities/Generated/
+            echo "::error::The regen changed Entities wrappers beyond SchemaBuild. Review the diff and land it through a PR with the matching Entities version bump."
+            exit 1
+          fi
+
       - name: Decide whether any shipped content changed
         # A submodule moved, but the regenerated output might match what's
         # already committed (e.g. upstream re-committed an unrelated overlay

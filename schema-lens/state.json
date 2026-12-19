@@ -1,5 +1,5 @@
 {
-  "lensHash": "sha256:1170d606799d34b80e72adc1e1ed923d24ac9de450542223678592a0508bae93",
+  "lensHash": "sha256:983a2e09d2c99956e750bdfdff9cf85eee3e3b961049be16248ebfd736909aa7",
   "schemaBuild": "27459479",
   "classes": {
     "CAK47": {
@@ -335,7 +335,7 @@
           "targetProperty": "ActiveMutators",
           "schemaType": "int32",
           "widthBytes": 4,
-          "firstSeenBuild": "26334290"
+          "firstSeenBuild": "26281801"
         },
         "m_totalRoundsPlayed": {
           "targetProperty": "TotalRoundsPlayed",

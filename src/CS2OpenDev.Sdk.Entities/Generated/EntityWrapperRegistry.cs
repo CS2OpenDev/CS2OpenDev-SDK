@@ -43,7 +43,7 @@ namespace CS2OpenDev.Sdk.Entities;
 public static class EntityWrapperRegistry
 {
     /// <summary>Curation hash of the Schema Lens state these wrappers were emitted from.</summary>
-    public const string LensHash = "sha256:1170d606799d34b80e72adc1e1ed923d24ac9de450542223678592a0508bae93";
+    public const string LensHash = "sha256:983a2e09d2c99956e750bdfdff9cf85eee3e3b961049be16248ebfd736909aa7";
 
     /// <summary>The CS2 build the emitting schema described.</summary>
     public const string SchemaBuild = "27459479";
