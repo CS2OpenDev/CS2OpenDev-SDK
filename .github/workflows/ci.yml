@@ -52,6 +52,13 @@ jobs:
         # rather than the generator that emitted half of it.
         run: dotnet run --configuration Release --project test/CS2OpenDev.Sdk.GameEvents.Tests
 
+      - name: Run Entities test suites
+        # The base-type pins and drift-field read-throughs are what stand in for a
+        # surface gate on this package; they only count if CI runs them.
+        run: |
+          dotnet run --configuration Release --project test/CS2OpenDev.Sdk.Entities.Abstractions.Tests
+          dotnet run --configuration Release --project test/CS2OpenDev.Sdk.Entities.Tests
+
       - name: Test proto platform selection
         # The cron restages from whichever platform the tracker published; this
         # pins the fallback order and the refusals.

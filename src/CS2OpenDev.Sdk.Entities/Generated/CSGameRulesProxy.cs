@@ -82,6 +82,10 @@ public sealed class CSGameRulesProxy(IEntityFieldReader reader, IEntityWorld wor
     [SchemaFieldVersion("genesis")]
     public int RoundWinStatus => Reader.TryReadInt32(Ord.RoundWinStatus, out int v) ? v : 0;
 
+    /// <summary><c>m_pGameRules.m_nActiveMutators</c> (int32).</summary>
+    [SchemaFieldVersion("26281801")]
+    public int ActiveMutators => Reader.TryReadInt32(Ord.ActiveMutators, out int v) ? v : 0;
+
     /// <summary><c>m_pGameRules.m_nCTsAliveAtFreezetimeEnd</c> (int32).</summary>
     [SchemaFieldVersion("genesis")]
     public int CTsAliveAtFreezetimeEnd => Reader.TryReadInt32(Ord.CTsAliveAtFreezetimeEnd, out int v) ? v : 0;
@@ -123,10 +127,11 @@ public sealed class CSGameRulesProxy(IEntityFieldReader reader, IEntityWorld wor
         internal const int AccountTerrorist = 13;
         internal const int RoundTime = 14;
         internal const int RoundWinStatus = 15;
-        internal const int CTsAliveAtFreezetimeEnd = 16;
-        internal const int TerroristsAliveAtFreezetimeEnd = 17;
-        internal const int TotalRoundsPlayed = 18;
-        internal const int MinimapMaxs = 19;
-        internal const int MinimapMins = 20;
+        internal const int ActiveMutators = 16;
+        internal const int CTsAliveAtFreezetimeEnd = 17;
+        internal const int TerroristsAliveAtFreezetimeEnd = 18;
+        internal const int TotalRoundsPlayed = 19;
+        internal const int MinimapMaxs = 20;
+        internal const int MinimapMins = 21;
     }
 }

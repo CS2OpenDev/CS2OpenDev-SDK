@@ -737,7 +737,7 @@ public class EmittedWrapperTests
         await Assert.That(underhand.ThrowStrength).IsEqualTo(0f);
     }
 
-    /// <summary>The build 26334290 drift fields read through their names, with SanitizedClanTag curated rather than derived.</summary>
+    /// <summary>The 0004 drift fields read through their names, with SanitizedClanTag curated rather than derived, and ActiveMutators also reads through the proxy (0006).</summary>
     [Test]
     public async Task DriftFields_ReadThroughTheirNames()
     {
@@ -762,6 +762,12 @@ public class EmittedWrapperTests
             new EmptyWorld());
         await Assert.That(rules.ActiveMutators).IsEqualTo(3);
 
+        // Demos carry game rules on the proxy, so the field has to read through m_pGameRules too.
+        CSGameRulesProxy proxy = new(
+            Reader(Binding("CCSGameRulesProxy"), new Dictionary<string, object?> { ["m_pGameRules.m_nActiveMutators"] = 3 }),
+            new EmptyWorld());
+        await Assert.That(proxy.ActiveMutators).IsEqualTo(3);
+
         SmokeGrenadeProjectile smoke = (SmokeGrenadeProjectile)EntityWrapperRegistry.Create(
             "CSmokeGrenadeProjectile",
             Reader(Binding("CSmokeGrenadeProjectile"), new Dictionary<string, object?>
@@ -785,6 +791,8 @@ public class EmittedWrapperTests
             .IsEqualTo(typeof(float?));
         await Assert.That(typeof(CSGameRules).GetProperty(nameof(CSGameRules.ActiveMutators))!.PropertyType)
             .IsEqualTo(typeof(int));
+        await Assert.That(typeof(CSGameRulesProxy).GetProperty(nameof(CSGameRulesProxy.ActiveMutators))!.PropertyType)
+            .IsEqualTo(typeof(int));
         await Assert.That(typeof(SmokeGrenadeProjectile)
                 .GetProperty(nameof(SmokeGrenadeProjectile.SmokeLightProbeRegen))!.PropertyType)
             .IsEqualTo(typeof(int?));
@@ -797,6 +805,9 @@ public class EmittedWrapperTests
 
         CSGameRules rules = new(Reader(Binding("CCSGameRules"), []), new EmptyWorld());
         await Assert.That(rules.ActiveMutators).IsEqualTo(0);
+
+        CSGameRulesProxy proxy = new(Reader(Binding("CCSGameRulesProxy"), []), new EmptyWorld());
+        await Assert.That(proxy.ActiveMutators).IsEqualTo(0);
 
         SmokeGrenadeProjectile smokeAbsent = (SmokeGrenadeProjectile)EntityWrapperRegistry.Create(
             "CSmokeGrenadeProjectile", Reader(Binding("CSmokeGrenadeProjectile"), []), new EmptyWorld())!;

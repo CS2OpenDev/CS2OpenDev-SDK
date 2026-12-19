@@ -59,7 +59,7 @@ public sealed class CSGameRules(IEntityFieldReader reader, IEntityWorld world)
     public int RoundWinStatus => Reader.TryReadInt32(Ord.RoundWinStatus, out int v) ? v : 0;
 
     /// <summary><c>m_nActiveMutators</c> (int32).</summary>
-    [SchemaFieldVersion("26334290")]
+    [SchemaFieldVersion("26281801")]
     public int ActiveMutators => Reader.TryReadInt32(Ord.ActiveMutators, out int v) ? v : 0;
 
     /// <summary><c>m_totalRoundsPlayed</c> (int32).</summary>
